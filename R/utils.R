@@ -21,6 +21,17 @@
 #'  ci    - The confidence intervals for each component of the expectation
 #'  n     - The number of samples
 #' otherwise, just the value of the expectation.
+#' @examples
+#' set.seed(42)
+#' data <- matrix(rnorm(200), ncol = 2)
+#' # sample mean with confidence interval
+#' expectation_data(data)
+#'
+#' # just the point estimate, no CI
+#' expectation_data(data, compute_stats = FALSE)
+#'
+#' # expectation of a function of the data (row-wise)
+#' expectation_data(data, g = function(x) sum(x^2))
 #' @export
 expectation_data <- function(
   data,
@@ -51,15 +62,15 @@ expectation_data <- function(
 
     z.alpha <- qnorm(1 - alpha / 2)
     if (is.matrix(data)) {
-        sd <- sqrt(diag(cov(data)) / n)
-        # we construct a confidence interval for
-        # each component of the expectation
+        v <- diag(cov(data))
+        sd <- sqrt(pmax(v, 0) / n)
         ci <- matrix(NA, nrow = length(mu), ncol = 2)
         ci[, 1] <- mu - z.alpha * sd
         ci[, 2] <- mu + z.alpha * sd
         return(list(value = mu, ci = ci, n = n))
     } else {
-        sd <- sqrt(var(data) / n)
+        v <- var(data)
+        sd <- sqrt(max(v, 0) / n)
         return(list(value = mu,
                     ci = c(mu - z.alpha * sd, mu + z.alpha * sd),
                     n = n))

@@ -9,7 +9,7 @@
 \arguments{
 \item{x}{The \code{edist} object to retrieve the mean from}
 
-\item{n}{The number of samples to take (default: 1000)}
+\item{n}{The number of samples to take (default: 10000)}
 
 \item{...}{Additional arguments to pass (not used)}
 }
@@ -18,4 +18,11 @@ The mean of the \code{edist} object
 }
 \description{
 Method for obtaining the mean of an \code{edist} object.
+}
+\examples{
+\donttest{
+set.seed(1)
+z <- normal(0, 1) * exponential(2)
+mean(z)
+}
 }
