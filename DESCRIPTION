@@ -1,6 +1,6 @@
 Package: algebraic.dist
 Title: Algebra over Probability Distributions
-Version: 0.9.1
+Version: 1.0.0
 Authors@R: 
     person("Alexander", "Towell", , "lex@metafunctor.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0001-6443-9897"))
@@ -27,9 +27,9 @@ URL: https://github.com/queelius/algebraic.dist,
         https://queelius.github.io/algebraic.dist/
 BugReports: https://github.com/queelius/algebraic.dist/issues
 NeedsCompilation: no
-Packaged: 2026-02-27 11:41:13 UTC; spinoza
+Packaged: 2026-03-17 17:48:01 UTC; spinoza
 Author: Alexander Towell [aut, cre] (ORCID:
     <https://orcid.org/0000-0001-6443-9897>)
 Maintainer: Alexander Towell <lex@metafunctor.com>
 Repository: CRAN
-Date/Publication: 2026-02-27 13:30:02 UTC
+Date/Publication: 2026-03-18 06:13:20 UTC
